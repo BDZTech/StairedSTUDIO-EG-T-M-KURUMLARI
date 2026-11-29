@@ -2104,6 +2104,18 @@
 
     <script>
 
+        const JSONBIN_CONFIG = {
+
+            binId: '6b0c44f89ae09061bb88d4d4',
+
+            masterKey: '$2a$10$sgBh38pu9BC1XH0kvRxPneKuWIXr76EtDjF7kS.BiC9DRl1iJbabi',
+
+            baseUrl: 'https://api.jsonbin.io/v3/b'
+
+        };
+
+
+
         const defaultSubjectsData = {
 
             math: { title: 'Matematik', hasUnits: true, units: [] },
@@ -2230,6 +2242,8 @@
 
         let activePointsModalUserId = null;
 
+        let jsonbinSyncTimer = null;
+
 
 
         let autoAdminEnabled = localStorage.getItem('staired_auto_admin_enabled') === 'false' ? false : true;
@@ -2258,7 +2272,189 @@
 
 
 
-        window.onload = function() {
+        function buildCloudSnapshot() {
+
+            return {
+
+                updatedAt: Date.now(),
+
+                registeredUsers,
+
+                chatMessages,
+
+                pinnedMessages,
+
+                forumPosts,
+
+                studentQuestions,
+
+                challengeQuestions,
+
+                customLinks,
+
+                teamMembers,
+
+                subjectsData,
+
+                boardItems,
+
+                autoAdminEnabled,
+
+                chatLocked
+
+            };
+
+        }
+
+
+
+        function applyCloudSnapshot(data) {
+
+            if (!data || typeof data !== 'object') return;
+
+            if (Array.isArray(data.registeredUsers)) registeredUsers = data.registeredUsers;
+
+            if (Array.isArray(data.chatMessages)) chatMessages = data.chatMessages;
+
+            if (Array.isArray(data.pinnedMessages)) pinnedMessages = data.pinnedMessages;
+
+            if (Array.isArray(data.forumPosts)) forumPosts = data.forumPosts;
+
+            if (Array.isArray(data.studentQuestions)) studentQuestions = data.studentQuestions;
+
+            if (Array.isArray(data.challengeQuestions)) challengeQuestions = data.challengeQuestions;
+
+            if (Array.isArray(data.customLinks)) customLinks = data.customLinks;
+
+            if (Array.isArray(data.teamMembers) && data.teamMembers.length) teamMembers = data.teamMembers;
+
+            if (data.subjectsData && typeof data.subjectsData === 'object') subjectsData = data.subjectsData;
+
+            if (Array.isArray(data.boardItems)) boardItems = data.boardItems;
+
+            if (typeof data.autoAdminEnabled === 'boolean') autoAdminEnabled = data.autoAdminEnabled;
+
+            if (typeof data.chatLocked === 'boolean') chatLocked = data.chatLocked;
+
+
+
+            localStorage.setItem('staired_registered_users', JSON.stringify(registeredUsers));
+
+            localStorage.setItem('staired_chat_messages', JSON.stringify(chatMessages));
+
+            localStorage.setItem('staired_pinned_messages', JSON.stringify(pinnedMessages));
+
+            localStorage.setItem('staired_forum_posts', JSON.stringify(forumPosts));
+
+            localStorage.setItem('staired_student_questions', JSON.stringify(studentQuestions));
+
+            localStorage.setItem('staired_challenge_questions', JSON.stringify(challengeQuestions));
+
+            localStorage.setItem('staired_custom_links', JSON.stringify(customLinks));
+
+            localStorage.setItem('staired_team_members', JSON.stringify(teamMembers));
+
+            localStorage.setItem('staired_subjects_data', JSON.stringify(subjectsData));
+
+            localStorage.setItem('staired_board_items', JSON.stringify(boardItems));
+
+            localStorage.setItem('staired_auto_admin_enabled', String(autoAdminEnabled));
+
+            localStorage.setItem('staired_chat_locked', String(chatLocked));
+
+        }
+
+
+
+        async function loadFromJsonBin() {
+
+            try {
+
+                const res = await fetch(`${JSONBIN_CONFIG.baseUrl}/${JSONBIN_CONFIG.binId}/latest`, {
+
+                    method: 'GET',
+
+                    headers: {
+
+                        'X-Master-Key': JSONBIN_CONFIG.masterKey
+
+                    }
+
+                });
+
+                if (!res.ok) return;
+
+                const json = await res.json();
+
+                const record = json && json.record ? json.record : null;
+
+                if (record && (Array.isArray(record.registeredUsers) || record.subjectsData || Array.isArray(record.chatMessages))) {
+
+                    applyCloudSnapshot(record);
+
+                }
+
+            } catch (err) {
+
+                console.warn('JSONBin okuma uyarısı:', err);
+
+            }
+
+        }
+
+
+
+        async function pushToJsonBinNow() {
+
+            try {
+
+                const res = await fetch(`${JSONBIN_CONFIG.baseUrl}/${JSONBIN_CONFIG.binId}`, {
+
+                    method: 'PUT',
+
+                    headers: {
+
+                        'Content-Type': 'application/json',
+
+                        'X-Master-Key': JSONBIN_CONFIG.masterKey
+
+                    },
+
+                    body: JSON.stringify(buildCloudSnapshot())
+
+                });
+
+                if (!res.ok) {
+
+                    console.warn('JSONBin yazma durumu:', res.status);
+
+                }
+
+            } catch (err) {
+
+                console.warn('JSONBin yazma uyarısı:', err);
+
+            }
+
+        }
+
+
+
+        function scheduleJsonBinPush() {
+
+            if (jsonbinSyncTimer) clearTimeout(jsonbinSyncTimer);
+
+            jsonbinSyncTimer = setTimeout(() => {
+
+                pushToJsonBinNow();
+
+            }, 350);
+
+        }
+
+
+
+        function bootAfterLoad() {
 
             cleanupExpiredBoardItems();
 
@@ -2299,6 +2495,16 @@
                 }
 
             }
+
+        }
+
+
+
+        window.onload = async function() {
+
+            await loadFromJsonBin();
+
+            bootAfterLoad();
 
 
 
@@ -2457,6 +2663,8 @@
             localStorage.setItem('staired_chat_locked', String(chatLocked));
 
             localStorage.setItem('staired_board_items', JSON.stringify(boardItems));
+
+            scheduleJsonBinPush();
 
         }
 
