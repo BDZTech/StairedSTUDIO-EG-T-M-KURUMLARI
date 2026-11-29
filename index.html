@@ -520,6 +520,12 @@
 
             </button>
 
+            <button type="button" onclick="showSection('dm')" class="flex items-center gap-1.5 text-pink-400 hover:text-pink-300 whitespace-nowrap cursor-pointer">
+
+                <i class="fas fa-envelope"></i> ÖZEL MESAJ (DM)
+
+            </button>
+
             <button type="button" onclick="showSection('board')" class="flex items-center gap-1.5 text-amber-400 hover:text-amber-300 whitespace-nowrap cursor-pointer">
 
                 <i class="fas fa-thumbtack"></i> PANO
@@ -634,6 +640,12 @@
 
                 </button>
 
+                <button type="button" onclick="showSection('dm')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-900 text-xs font-extrabold flex items-center gap-2.5 cursor-pointer text-pink-300">
+
+                    <i class="fas fa-envelope text-pink-400 w-4"></i> ÖZEL MESAJ (DM)
+
+                </button>
+
                 <button type="button" onclick="showSection('forum')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-900 text-xs font-extrabold flex items-center gap-2.5 cursor-pointer text-white">
 
                     <i class="fas fa-bullhorn text-orange-400 w-4"></i> FORUMLAR
@@ -720,13 +732,13 @@
 
                     </div>
 
-                    <div onclick="showSection('links')" class="bg-[#070f21] border border-slate-800 hover:border-cyan-500 p-5 rounded-2xl cursor-pointer transition">
+                    <div onclick="showSection('dm')" class="bg-[#070f21] border border-slate-800 hover:border-pink-500 p-5 rounded-2xl cursor-pointer transition">
 
-                        <i class="fas fa-link text-cyan-400 text-2xl mb-2"></i>
+                        <i class="fas fa-envelope text-pink-400 text-2xl mb-2"></i>
 
-                        <h3 class="font-bold text-white">Linkler</h3>
+                        <h3 class="font-bold text-white">Özel Mesaj (DM)</h3>
 
-                        <p class="text-xs text-gray-400 mt-1">Adminlerin paylaştığı faydalı linkler</p>
+                        <p class="text-xs text-gray-400 mt-1">Yetkili kişilere birebir mesaj gönder</p>
 
                     </div>
 
@@ -737,6 +749,86 @@
                         <h3 class="font-bold text-white">Toplist</h3>
 
                         <p class="text-xs text-gray-400 mt-1">İlk 3 ve tüm puan sıralaması</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ÖZEL MESAJ (DM) BÖLÜMÜ -->
+
+            <section id="sec-dm" class="hidden space-y-4">
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+
+                    <div>
+
+                        <h2 class="text-2xl font-bold text-white"><i class="fas fa-envelope text-pink-400 mr-2"></i>Özel Mesajlar (DM)</h2>
+
+                        <p id="dm-rule-hint" class="text-xs text-gray-400 mt-0.5">Mesaj gönderebileceğin kişiler sol listede görünür.</p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+                    <!-- KİŞİ LİSTESİ -->
+
+                    <div class="bg-[#070f21] border border-slate-800 rounded-2xl p-4 space-y-3">
+
+                        <input type="text" id="dm-user-search" oninput="renderDmUserList()" placeholder="Kişi ara..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+
+                        <div id="dm-users-list" class="space-y-1.5 max-h-96 overflow-y-auto"></div>
+
+                    </div>
+
+
+
+                    <!-- KONUŞMA PENCERESİ -->
+
+                    <div class="md:col-span-2 bg-[#070f21] border border-slate-800 rounded-2xl p-4 flex flex-col justify-between space-y-3 min-h-[26rem]">
+
+                        <div id="dm-chat-header" class="border-b border-slate-800 pb-2.5 flex items-center justify-between">
+
+                            <span class="text-xs font-bold text-gray-400">Konuşmak için soldan bir kişi seç</span>
+
+                        </div>
+
+
+
+                        <div id="dm-messages-box" class="flex-grow h-72 overflow-y-auto flex flex-col space-y-2 p-2 bg-slate-950/60 rounded-xl border border-slate-800/70">
+
+                            <p class="text-xs text-gray-500 text-center my-auto">Henüz bir sohbet seçilmedi.</p>
+
+                        </div>
+
+
+
+                        <div id="dm-compose-area" class="hidden space-y-2">
+
+                            <div class="flex items-center justify-between gap-2 text-xs text-gray-300">
+
+                                <span>Dosya Ekle:</span>
+
+                                <input type="file" id="dm-file-input" class="text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-pink-600 file:text-white file:font-bold file:cursor-pointer">
+
+                            </div>
+
+                            <div class="flex gap-2">
+
+                                <input type="text" id="dm-input" onkeydown="if(event.key==='Enter'){event.preventDefault();sendDirectMessage();}" placeholder="Özel mesajınızı yazın..." class="flex-grow bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white">
+
+                                <button type="button" onclick="sendDirectMessage()" class="bg-pink-600 hover:bg-pink-500 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs cursor-pointer">Gönder</button>
+
+                            </div>
+
+                        </div>
 
                     </div>
 
@@ -2158,6 +2250,8 @@
 
                 'staired_chat_messages',
 
+                'staired_dm_messages',
+
                 'staired_pinned_messages',
 
                 'staired_forum_posts',
@@ -2185,6 +2279,8 @@
             localStorage.setItem('staired_team_members', JSON.stringify(defaultTeamMembers));
 
             localStorage.setItem('staired_custom_links', JSON.stringify([]));
+
+            localStorage.setItem('staired_dm_messages', JSON.stringify([]));
 
             localStorage.setItem('staired_auto_admin_enabled', 'true');
 
@@ -2242,6 +2338,8 @@
 
         let activePointsModalUserId = null;
 
+        let activeDmUserId = null;
+
         let jsonbinSyncTimer = null;
 
 
@@ -2255,6 +2353,8 @@
         let registeredUsers = JSON.parse(localStorage.getItem('staired_registered_users')) || [];
 
         let chatMessages = JSON.parse(localStorage.getItem('staired_chat_messages')) || [];
+
+        let directMessages = JSON.parse(localStorage.getItem('staired_dm_messages')) || [];
 
         let pinnedMessages = JSON.parse(localStorage.getItem('staired_pinned_messages')) || [];
 
@@ -2281,6 +2381,8 @@
                 registeredUsers,
 
                 chatMessages,
+
+                directMessages,
 
                 pinnedMessages,
 
@@ -2316,6 +2418,8 @@
 
             if (Array.isArray(data.chatMessages)) chatMessages = data.chatMessages;
 
+            if (Array.isArray(data.directMessages)) directMessages = data.directMessages;
+
             if (Array.isArray(data.pinnedMessages)) pinnedMessages = data.pinnedMessages;
 
             if (Array.isArray(data.forumPosts)) forumPosts = data.forumPosts;
@@ -2341,6 +2445,8 @@
             localStorage.setItem('staired_registered_users', JSON.stringify(registeredUsers));
 
             localStorage.setItem('staired_chat_messages', JSON.stringify(chatMessages));
+
+            localStorage.setItem('staired_dm_messages', JSON.stringify(directMessages));
 
             localStorage.setItem('staired_pinned_messages', JSON.stringify(pinnedMessages));
 
@@ -2643,6 +2749,8 @@
             localStorage.setItem('staired_registered_users', JSON.stringify(registeredUsers));
 
             localStorage.setItem('staired_chat_messages', JSON.stringify(chatMessages));
+
+            localStorage.setItem('staired_dm_messages', JSON.stringify(directMessages));
 
             localStorage.setItem('staired_pinned_messages', JSON.stringify(pinnedMessages));
 
@@ -3042,6 +3150,8 @@
 
             renderChatBox();
 
+            renderDirectMessagesSection();
+
             renderBoard();
 
             renderNotes();
@@ -3063,6 +3173,8 @@
             localStorage.removeItem('staired_current_user');
 
             currentUser = null;
+
+            activeDmUserId = null;
 
             document.getElementById('sidebar').classList.add('-translate-x-full');
 
@@ -3088,7 +3200,7 @@
 
             }
 
-            ['dashboard', 'courses', 'questions', 'links', 'ask', 'toplist', 'calculator', 'notes', 'settings', 'admin', 'about', 'who-we-are', 'forum', 'chat', 'board'].forEach(s => {
+            ['dashboard', 'courses', 'questions', 'links', 'ask', 'toplist', 'calculator', 'notes', 'settings', 'admin', 'about', 'who-we-are', 'forum', 'chat', 'dm', 'board'].forEach(s => {
 
                 document.getElementById('sec-' + s)?.classList.add('hidden');
 
@@ -3106,6 +3218,8 @@
 
             if (id === 'chat') { updateChatLockUI(); renderChatBox(); }
 
+            if (id === 'dm') renderDirectMessagesSection();
+
             if (id === 'board') { cleanupExpiredBoardItems(); renderBoard(); }
 
             if (id === 'notes') renderNotes();
@@ -3119,6 +3233,352 @@
             if (id === 'ask') { populateAskUnitsDropdown(); renderQuestionsList(); }
 
             if (id === 'toplist') { updateHourlyCountdownUI(); renderToplist(); }
+
+        }
+
+
+
+        /* ÖZEL MESAJ (DM) SİSTEMİ
+
+           - Adminler herkese mesaj atabilir.
+
+           - Öğretmenler herkese mesaj atabilir.
+
+           - Öğrenciler sadece Admin ve Öğretmenlere mesaj atabilir.
+
+        */
+
+        function canSendDirectMessage(sender, receiver) {
+
+            if (!sender || !receiver) return false;
+
+            if (Number(sender.id) === Number(receiver.id)) return false;
+
+            if (sender.isAdmin || sender.isTeacher) return true;
+
+            return Boolean(receiver.isAdmin || receiver.isTeacher);
+
+        }
+
+
+
+        function getDmRoleBadgesHtml(u) {
+
+            let html = '';
+
+            if (u.isAdmin) html += `<span class="bg-red-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">ADMIN</span>`;
+
+            if (u.isTeacher) html += `<span class="bg-purple-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">ÖĞRETMEN</span>`;
+
+            if (u.isStudent && !u.isAdmin && !u.isTeacher) html += `<span class="bg-blue-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">ÖĞRENCİ</span>`;
+
+            return html;
+
+        }
+
+
+
+        function openDirectMessageWith(userId) {
+
+            if (!currentUser) return;
+
+            const target = registeredUsers.find(u => Number(u.id) === Number(userId));
+
+            if (!target) return;
+
+            if (!canSendDirectMessage(currentUser, target)) {
+
+                showToast("Öğrenciler yalnızca Admin ve Öğretmenlere özel mesaj gönderebilir!");
+
+                return;
+
+            }
+
+            closeUserInfoModal();
+
+            activeDmUserId = target.id;
+
+            showSection('dm');
+
+            renderDirectMessagesSection();
+
+        }
+
+
+
+        function renderDirectMessagesSection() {
+
+            if (!currentUser) return;
+
+            const hint = document.getElementById('dm-rule-hint');
+
+            if (hint) {
+
+                if (currentUser.isAdmin || currentUser.isTeacher) {
+
+                    hint.innerText = "Yetkiniz gereği tüm kullanıcılara (Admin, Öğretmen, Öğrenci) teker teker özel mesaj gönderebilirsiniz.";
+
+                } else {
+
+                    hint.innerText = "Öğrenci hesabıyla yalnızca Admin ve Öğretmen yetkisine sahip kişilere özel mesaj gönderebilirsiniz.";
+
+                }
+
+            }
+
+            renderDmUserList();
+
+            renderDmConversation();
+
+        }
+
+
+
+        function renderDmUserList() {
+
+            const listEl = document.getElementById('dm-users-list');
+
+            if (!listEl || !currentUser) return;
+
+            const q = (document.getElementById('dm-user-search')?.value || '').toLowerCase();
+
+
+
+            const allowedUsers = registeredUsers.filter(u =>
+
+                canSendDirectMessage(currentUser, u) &&
+
+                (u.name.toLowerCase().includes(q) || u.username.toLowerCase().includes(q))
+
+            );
+
+
+
+            if (activeDmUserId !== null && !allowedUsers.some(u => Number(u.id) === Number(activeDmUserId))) {
+
+                activeDmUserId = null;
+
+            }
+
+
+
+            listEl.innerHTML = allowedUsers.length ? allowedUsers.map(u => {
+
+                const isSelected = Number(u.id) === Number(activeDmUserId);
+
+                return `
+
+                    <button type="button" onclick="selectDmUser(${u.id})" class="w-full text-left p-2.5 rounded-xl border transition flex items-center justify-between gap-2 cursor-pointer ${isSelected ? 'bg-pink-950/60 border-pink-500 text-white' : 'bg-slate-900/90 border-slate-800 hover:border-slate-700 text-gray-200'}">
+
+                        <div class="min-w-0">
+
+                            <div class="text-xs font-extrabold truncate">${u.name}</div>
+
+                            <div class="text-[10px] text-gray-400 truncate">@${u.username}</div>
+
+                        </div>
+
+                        <div class="flex flex-wrap gap-1 shrink-0">${getDmRoleBadgesHtml(u)}</div>
+
+                    </button>
+
+                `;
+
+            }).join('') : `<p class="text-xs text-gray-500 text-center py-6">Mesaj gönderilebilecek kullanıcı bulunamadı.</p>`;
+
+        }
+
+
+
+        function selectDmUser(userId) {
+
+            const target = registeredUsers.find(u => Number(u.id) === Number(userId));
+
+            if (!target || !canSendDirectMessage(currentUser, target)) {
+
+                showToast("Bu kullanıcıya özel mesaj gönderme yetkiniz yok.");
+
+                return;
+
+            }
+
+            activeDmUserId = target.id;
+
+            renderDmUserList();
+
+            renderDmConversation();
+
+        }
+
+
+
+        function renderDmConversation() {
+
+            const headerEl = document.getElementById('dm-chat-header');
+
+            const boxEl = document.getElementById('dm-messages-box');
+
+            const composeEl = document.getElementById('dm-compose-area');
+
+            if (!headerEl || !boxEl || !composeEl || !currentUser) return;
+
+
+
+            const target = activeDmUserId !== null ? registeredUsers.find(u => Number(u.id) === Number(activeDmUserId)) : null;
+
+            if (!target || !canSendDirectMessage(currentUser, target)) {
+
+                headerEl.innerHTML = `<span class="text-xs font-bold text-gray-400">Konuşmak için soldan bir kişi seç</span>`;
+
+                boxEl.innerHTML = `<p class="text-xs text-gray-500 text-center my-auto">Henüz bir sohbet seçilmedi.</p>`;
+
+                composeEl.classList.add('hidden');
+
+                return;
+
+            }
+
+
+
+            headerEl.innerHTML = `
+
+                <div class="flex items-center gap-2">
+
+                    <button type="button" onclick="openUserInfoModal(${target.id})" class="text-sm font-extrabold text-white hover:text-pink-400 cursor-pointer">${target.name}</button>
+
+                    <span class="text-xs text-gray-400">(@${target.username})</span>
+
+                    ${getDmRoleBadgesHtml(target)}
+
+                </div>
+
+                <span class="text-[11px] text-pink-300 font-semibold"><i class="fas fa-lock mr-1"></i>Özel Sohbet</span>
+
+            `;
+
+            composeEl.classList.remove('hidden');
+
+
+
+            const convo = directMessages.filter(m =>
+
+                (Number(m.fromId) === Number(currentUser.id) && Number(m.toId) === Number(target.id)) ||
+
+                (Number(m.fromId) === Number(target.id) && Number(m.toId) === Number(currentUser.id))
+
+            );
+
+
+
+            boxEl.innerHTML = convo.length ? convo.map(m => {
+
+                const isMine = Number(m.fromId) === Number(currentUser.id);
+
+                return `
+
+                    <div class="p-3 rounded-xl max-w-xs md:max-w-md ${isMine ? 'bg-pink-900/50 border border-pink-700 self-end text-right' : 'bg-slate-900 border border-slate-800 self-start text-left'}">
+
+                        <div class="text-[10px] font-bold ${isMine ? 'text-pink-300' : 'text-blue-300'} mb-0.5">
+
+                            ${isMine ? 'Sen' : target.name} • ${m.time || ''}
+
+                        </div>
+
+                        ${m.text ? `<div class="text-xs text-gray-100 whitespace-pre-line wrap-any">${m.text}</div>` : ''}
+
+                        ${m.fileUrl ? `<a href="${m.fileUrl}" download="${m.fileName}" class="text-xs text-emerald-300 underline block mt-1">📎 ${m.fileName}</a>` : ''}
+
+                    </div>
+
+                `;
+
+            }).join('') : `<p class="text-xs text-gray-500 text-center my-auto">${target.name} ile henüz özel mesajınız yok. İlk mesajı gönder!</p>`;
+
+
+
+            boxEl.scrollTop = boxEl.scrollHeight;
+
+        }
+
+
+
+        function sendDirectMessage() {
+
+            if (!currentUser || activeDmUserId === null) return;
+
+            const target = registeredUsers.find(u => Number(u.id) === Number(activeDmUserId));
+
+            if (!target || !canSendDirectMessage(currentUser, target)) {
+
+                showToast("Bu kullanıcıya özel mesaj gönderme yetkiniz yok!");
+
+                return;
+
+            }
+
+
+
+            const input = document.getElementById('dm-input');
+
+            const fileInput = document.getElementById('dm-file-input');
+
+            const txt = (input?.value || '').trim();
+
+            const file = fileInput?.files?.[0];
+
+            if (!txt && !file) return;
+
+
+
+            const pushDm = (fileUrl, fileName) => {
+
+                directMessages.push({
+
+                    id: Date.now(),
+
+                    fromId: currentUser.id,
+
+                    fromName: currentUser.name,
+
+                    toId: target.id,
+
+                    toName: target.name,
+
+                    text: txt,
+
+                    fileUrl: fileUrl || null,
+
+                    fileName: fileName || null,
+
+                    time: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
+
+                });
+
+                saveDataDB();
+
+                if (input) input.value = '';
+
+                if (fileInput) fileInput.value = '';
+
+                renderDmConversation();
+
+            };
+
+
+
+            if (file) {
+
+                const reader = new FileReader();
+
+                reader.onload = ev => pushDm(ev.target.result, file.name);
+
+                reader.readAsDataURL(file);
+
+            } else {
+
+                pushDm(null, null);
+
+            }
 
         }
 
@@ -6030,6 +6490,8 @@
 
             const pts = Math.max(0, Number(u.points || 0));
 
+            const canDm = canSendDirectMessage(currentUser, u);
+
 
 
             let html = '<div class="space-y-1.5">';
@@ -6089,6 +6551,26 @@
                     <p><strong>Kullanıcı Adı:</strong> @${u.username}</p>
 
                     <p><strong>Puan:</strong> ${pts}</p>
+
+                `;
+
+            }
+
+
+
+            if (canDm) {
+
+                html += `
+
+                    <div class="pt-3 border-t border-slate-800">
+
+                        <button type="button" onclick="openDirectMessageWith(${u.id})" class="w-full bg-pink-600 hover:bg-pink-500 text-white font-extrabold py-2.5 rounded-xl cursor-pointer">
+
+                            <i class="fas fa-envelope mr-1.5"></i> Özel Mesaj (DM) Gönder
+
+                        </button>
+
+                    </div>
 
                 `;
 
