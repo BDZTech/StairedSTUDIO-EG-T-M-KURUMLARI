@@ -1,1 +1,77 @@
-güncelleme var bilgi ve iletişimiçin stairedstudio@gmail.com
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canım Ablama</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #111;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+    }
+
+    .kalp-kapsayici {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: kalpAtisi 1.2s infinite ease-in-out;
+    }
+
+    svg {
+      width: 340px;
+      height: 340px;
+      filter: drop-shadow(0 0 25px rgba(255, 0, 51, 0.7));
+    }
+
+    .mesaj {
+      position: absolute;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      width: 210px;
+      line-height: 1.3;
+      top: 45%;
+      transform: translateY(-50%);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      user-select: none;
+    }
+
+    @keyframes kalpAtisi {
+      0% {
+        transform: scale(0.95);
+      }
+      50% {
+        transform: scale(1.08);
+      }
+      100% {
+        transform: scale(0.95);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="kalp-kapsayici">
+    <svg viewBox="0 0 32 29.6">
+      <path fill="#e60026" d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+      c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+    </svg>
+    <div class="mesaj">seni seviyorum canım ablammmmm</div>
+  </div>
+
+</body>
+</html>
+
