@@ -452,7 +452,7 @@
 
 
 
-      <!-- ÜST YATAY NAVİGASYON BAR (5. SIRADA STAIREDAI, ADMİN İLETİŞİM KALDIRILDI) -->
+      <!-- ÜST YATAY NAVİGASYON BAR -->
 
       <nav class="bg-[#050b1c] border-b border-slate-800/80 px-4 py-2.5 flex items-center gap-5 overflow-x-auto no-scrollbar text-xs font-extrabold">
 
@@ -477,12 +477,6 @@
         <button type="button" id="top-nav-courses" onclick="showSection('courses')" class="top-nav-btn flex items-center gap-1.5 text-gray-300 hover:text-white whitespace-nowrap cursor-pointer">
 
           <i class="fas fa-book text-cyan-400"></i><span>Dersler</span>
-
-        </button>
-
-        <button type="button" id="top-nav-stairedai" onclick="showSection('stairedai')" class="top-nav-btn flex items-center gap-1.5 text-gray-300 hover:text-white whitespace-nowrap cursor-pointer">
-
-          <i class="fas fa-robot text-violet-400"></i><span>StairedAI</span>
 
         </button>
 
@@ -528,7 +522,7 @@
 
 
 
-    <!-- SOL AÇILIR KATALOG MENÜ (BÜYÜK TUŞLAR, KAYDIRILABİLİR, 6. SIRADA STAIREDAI) -->
+    <!-- SOL AÇILIR KATALOG MENÜ (BÜYÜK TUŞLAR, KAYDIRILABİLİR) -->
 
     <div id="catalog-backdrop" onclick="closeCatalogDrawer()" class="fixed inset-0 bg-black/70 hidden z-40"></div>
 
@@ -581,12 +575,6 @@
           <button type="button" onclick="showSection('questions'); closeCatalogDrawer();" class="w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl bg-slate-900/50 hover:bg-slate-800 text-white cursor-pointer text-left transition">
 
             <i class="fas fa-award text-purple-400 w-5 text-center text-base"></i><span>Sorular</span>
-
-          </button>
-
-          <button type="button" onclick="showSection('stairedai'); closeCatalogDrawer();" class="w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl bg-violet-950/40 border border-violet-700/40 hover:bg-violet-900/50 text-white cursor-pointer text-left transition">
-
-            <i class="fas fa-robot text-violet-400 w-5 text-center text-base"></i><span>StairedAI</span>
 
           </button>
 
@@ -897,90 +885,6 @@
 
 
           <div id="unit-modules-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
-
-        </div>
-
-      </section>
-
-
-
-      <!-- STAIREDAI (YAPAY ZEKA EĞİTİM ASİSTANI) -->
-
-      <section id="sec-stairedai" class="hidden space-y-5">
-
-        <div class="bg-[#081024] border border-violet-800/60 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
-
-          <div class="flex items-center gap-3">
-
-            <div class="w-12 h-12 rounded-2xl bg-violet-600/20 border border-violet-500/50 flex items-center justify-center text-2xl text-violet-400">
-
-              <i class="fas fa-robot"></i>
-
-            </div>
-
-            <div>
-
-              <h2 class="text-xl font-black text-white flex items-center gap-2">StairedAI <span class="bg-violet-600/30 border border-violet-500/60 text-violet-200 text-[10px] px-2 py-0.5 rounded-full">AKILLI ASİSTAN</span></h2>
-
-              <p class="text-xs text-gray-400">Merak ettiğin konuyu sor veya aşağıdaki hızlı öneri kartlarına tıkla!</p>
-
-            </div>
-
-          </div>
-
-          <div class="flex items-center gap-2">
-
-            <button type="button" onclick="clearStairedAiHistory()" class="bg-slate-800 hover:bg-slate-700 text-gray-300 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">
-
-              Sohbeti Temizle
-
-            </button>
-
-            <button type="button" id="btn-open-ai-trainer" onclick="openAiTrainerModal()" class="hidden bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold px-4 py-2 rounded-xl cursor-pointer shadow-lg">
-
-              <i class="fas fa-brain mr-1"></i> Yapay Zeka Cevap & Öneri Eğitimi
-
-            </button>
-
-          </div>
-
-        </div>
-
-
-
-        <div class="bg-[#081024] border border-slate-800 rounded-2xl flex flex-col h-[500px]">
-
-          <div id="stairedai-messages-box" class="flex-grow p-4 overflow-y-auto space-y-3 text-xs"></div>
-
-
-
-          <!-- DEĞİŞEN HIZLI ÖNERİ KARTLARI -->
-
-          <div id="stairedai-suggestions-bar" class="px-4 py-2.5 bg-[#040917] border-t border-slate-800 flex items-center justify-between gap-2">
-
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" id="stairedai-suggestion-chips"></div>
-
-            <button type="button" onclick="rotateAiSuggestions()" title="Diğer Önerileri Göster" class="shrink-0 bg-slate-800 hover:bg-slate-700 text-violet-300 text-xs font-bold px-2.5 py-1.5 rounded-lg cursor-pointer">
-
-              <i class="fas fa-sync-alt"></i>
-
-            </button>
-
-          </div>
-
-
-
-          <form onsubmit="sendStairedAiPrompt(event)" class="p-3 border-t border-slate-800 flex gap-2">
-
-            <input type="text" id="stairedai-input" required placeholder="StairedAI'ye bir soru sorun..." class="flex-grow bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white">
-
-            <button type="submit" class="bg-violet-600 hover:bg-violet-500 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl cursor-pointer">
-
-              Sor <i class="fas fa-paper-plane ml-1"></i>
-
-            </button>
-
-          </form>
 
         </div>
 
@@ -2232,66 +2136,6 @@
 
 
 
-  <!-- MODAL: STAIREDAI SORU-CEVAP & ÖNERİ EĞİTİMİ (ADMİN) -->
-
-  <div id="ai-trainer-modal" class="fixed inset-0 bg-black/85 hidden z-50 flex items-center justify-center p-4">
-
-    <div class="w-full max-w-2xl bg-[#0b1222] border border-violet-700/60 rounded-2xl p-5 shadow-2xl space-y-4 text-xs max-h-[88vh] flex flex-col">
-
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-
-        <h3 class="text-sm font-black text-violet-300 flex items-center gap-2"><i class="fas fa-brain"></i> StairedAI Cevap & Öneri Eğitimi</h3>
-
-        <button type="button" onclick="document.getElementById('ai-trainer-modal').classList.add('hidden')" class="text-gray-400 hover:text-white cursor-pointer"><i class="fas fa-times"></i></button>
-
-      </div>
-
-
-
-      <form onsubmit="submitNewAiRule(event)" class="space-y-2.5 bg-slate-900/90 border border-slate-800 p-3.5 rounded-xl">
-
-        <div class="font-extrabold text-emerald-400">+ Yeni Soru-Cevap Kuralı Ekle</div>
-
-        <div>
-
-          <label class="block text-gray-300 font-bold mb-1">Altta Görünecek Öneri Kartı Metni (Örn: Rasyonel sayıları anlatabilirim)</label>
-
-          <input type="text" id="ai-rule-suggestion" required placeholder="Örn: Hanefi mezhebini özetleyebilirim" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-white">
-
-        </div>
-
-        <div>
-
-          <label class="block text-gray-300 font-bold mb-1">Tetikleyici Sorular / Anahtar Kelimeler (Virgülle ayırın)</label>
-
-          <input type="text" id="ai-rule-triggers" required placeholder="Örn: rasyonel sayılar, rasyonel sayı nedir, rasyonel sayıları anlat" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-white">
-
-        </div>
-
-        <div>
-
-          <label class="block text-gray-300 font-bold mb-1">StairedAI'nin Vereceği Cevap</label>
-
-          <textarea id="ai-rule-answer" required rows="3" placeholder="Kullanıcı bu soruyu sorduğunda veya öneriye bastığında AI bu cevabı verecek..." class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-white"></textarea>
-
-        </div>
-
-        <button type="submit" class="w-full bg-violet-600 hover:bg-violet-500 text-white font-extrabold py-2.5 rounded-xl cursor-pointer">Kuralı Kaydet</button>
-
-      </form>
-
-
-
-      <div class="font-bold text-gray-300">Kayıtlı Yapay Zeka Kuralları:</div>
-
-      <div id="ai-rules-list" class="overflow-y-auto space-y-2 pr-1"></div>
-
-    </div>
-
-  </div>
-
-
-
   <!-- TAM EKRAN FOTOĞRAF BÜYÜTME (LIGHTBOX) MODALI -->
 
   <div id="image-lightbox-modal" onclick="if(event.target === this) closeImageLightbox()" class="fixed inset-0 bg-black/90 hidden z-[60] flex items-center justify-center p-4">
@@ -2616,8 +2460,6 @@
 
     const LAST_SECTION_KEY = "staired_last_active_section";
 
-    const AI_CHAT_HISTORY_KEY = "staired_ai_session_chat";
-
 
 
     const DEFAULT_COURSES = [
@@ -2644,36 +2486,6 @@
 
 
 
-    const DEFAULT_AI_RULES = [
-
-      {
-
-        id: "ai_1",
-
-        suggestion: "Rasyonel sayıları anlatabilirim",
-
-        triggers: "rasyonel sayılar, rasyonel sayı nedir, rasyonel sayıları anlat",
-
-        answer: "Rasyonel Sayılar: a ve b birer tam sayı ve b ≠ 0 olmak üzere a/b şeklinde yazılabilen sayılara rasyonel sayılar denir ve Q harfi ile gösterilir. Her tam sayı paydası 1 olan bir rasyonel sayıdır (örneğin 5 = 5/1)."
-
-      },
-
-      {
-
-        id: "ai_2",
-
-        suggestion: "Hanefi mezhebini özetleyebilirim",
-
-        triggers: "hanefi mezhebi, hanefi mezhebini özetle, imam azam, ebu hanife",
-
-        answer: "Hanefi Mezhebi: İmam-ı Azam Ebu Hanife'nin (Numan bin Sabit) görüşleri etrafında şekillenen fıkhi mezheptir. Kur'an ve Sünnet'in yanında akıl yürütmeye (rey ve kıyas) önem verir; Türkiye, Balkanlar ve Orta Asya'da yaygındır."
-
-      }
-
-    ];
-
-
-
     let appDB = {
 
       dbVersion: 3,
@@ -2687,8 +2499,6 @@
       chatClearedAt: 0,
 
       courses: JSON.parse(JSON.stringify(DEFAULT_COURSES)),
-
-      aiRules: JSON.parse(JSON.stringify(DEFAULT_AI_RULES)),
 
       solveMcqs: [],
 
@@ -2763,14 +2573,6 @@
     let isWheelSpinning = false;
 
     let profileLoadedForUserId = null;
-
-    let aiSuggestionOffset = 0;
-
-    let aiSessionMessages = [
-
-      { sender: "ai", text: "Selam! Ben StairedAI. Bana derslerle ilgili sorular sorabilir veya aşağıdaki hazır önerilerden birine tıklayabilirsin!" }
-
-    ];
 
 
 
@@ -2997,8 +2799,6 @@
         dashboard: "/anasayfa",
 
         courses: "/dersler",
-
-        stairedai: "/stairedai",
 
         solve: "/sorucoz",
 
@@ -3235,8 +3035,6 @@
                 });
 
               }
-
-              appDB.aiRules = cloud.aiRules || appDB.aiRules;
 
               appDB.solveMcqs = cloud.solveMcqs || appDB.solveMcqs;
 
@@ -3746,7 +3544,7 @@
 
     function showSection(secName) {
 
-      const validSections = ["dashboard", "courses", "stairedai", "solve", "ask", "pano", "questions", "teacherlessons", "calculator", "toplist", "chat", "forum", "links", "notes", "tasks", "settings", "about", "faq", "admin"];
+      const validSections = ["dashboard", "courses", "solve", "ask", "pano", "questions", "teacherlessons", "calculator", "toplist", "chat", "forum", "links", "notes", "tasks", "settings", "about", "faq", "admin"];
 
       if (!validSections.includes(secName)) secName = "dashboard";
 
@@ -3907,8 +3705,6 @@
         renderCoursesSection();
 
       }
-
-      renderStairedAiSection();
 
       renderSolveMcqSection();
 
@@ -4893,252 +4689,6 @@
       document.getElementById("inline-video-player-box").classList.add("hidden");
 
       document.getElementById("inline-video-frame").innerHTML = "";
-
-    }
-
-
-
-    // STAIREDAI (AKILLI EĞİTİM ASİSTANI)
-
-    function renderStairedAiSection() {
-
-      const isAdmin = canCurrentUserAdmin();
-
-      const trainerBtn = document.getElementById("btn-open-ai-trainer");
-
-      if (trainerBtn) trainerBtn.classList.toggle("hidden", !isAdmin);
-
-
-
-      const box = document.getElementById("stairedai-messages-box");
-
-      if (box) {
-
-        box.innerHTML = aiSessionMessages.map(m => `
-
-          <div class="flex items-start gap-2.5 ${m.sender === 'user' ? 'justify-end' : ''}">
-
-            ${m.sender === 'ai' ? `<div class="w-8 h-8 rounded-full bg-violet-600/30 border border-violet-500 flex items-center justify-center text-violet-300 shrink-0"><i class="fas fa-robot"></i></div>` : ''}
-
-            <div class="max-w-lg ${m.sender === 'user' ? 'bg-blue-600/25 border-blue-500/50 text-white' : 'bg-violet-950/40 border-violet-700/50 text-gray-100'} border rounded-2xl p-3.5 wrap-any leading-relaxed">
-
-              ${m.sender === 'ai' ? '<div class="text-[10px] font-black text-violet-300 mb-1">StairedAI</div>' : ''}
-
-              <p>${escapeHTML(m.text)}</p>
-
-            </div>
-
-          </div>
-
-        `).join("");
-
-        box.scrollTop = box.scrollHeight;
-
-      }
-
-
-
-      const chipsBox = document.getElementById("stairedai-suggestion-chips");
-
-      const rules = (appDB.aiRules || []).filter(r => r.suggestion && r.suggestion.trim());
-
-      if (chipsBox) {
-
-        if (rules.length === 0) {
-
-          chipsBox.innerHTML = `<span class="text-[11px] text-gray-500">Henüz hızlı öneri tanımlanmadı.</span>`;
-
-        } else {
-
-          const rotated = [];
-
-          for (let i = 0; i < Math.min(3, rules.length); i++) {
-
-            rotated.push(rules[(aiSuggestionOffset + i) % rules.length]);
-
-          }
-
-          chipsBox.innerHTML = rotated.map(r => `
-
-            <button type="button" onclick="triggerAiSuggestion('${r.id}')" class="bg-violet-950/70 hover:bg-violet-700/60 border border-violet-600/60 text-violet-200 text-xs font-bold px-3 py-1.5 rounded-xl whitespace-nowrap cursor-pointer transition">
-
-              ✨ ${escapeHTML(r.suggestion)}
-
-            </button>
-
-          `).join("");
-
-        }
-
-      }
-
-    }
-
-
-
-    function rotateAiSuggestions() {
-
-      const rules = (appDB.aiRules || []).filter(r => r.suggestion && r.suggestion.trim());
-
-      if (rules.length > 0) {
-
-        aiSuggestionOffset = (aiSuggestionOffset + 1) % rules.length;
-
-        renderStairedAiSection();
-
-      }
-
-    }
-
-
-
-    function triggerAiSuggestion(ruleId) {
-
-      const rule = (appDB.aiRules || []).find(r => r.id === ruleId);
-
-      if (!rule) return;
-
-      aiSessionMessages.push({ sender: "user", text: rule.suggestion });
-
-      aiSessionMessages.push({ sender: "ai", text: rule.answer });
-
-      rotateAiSuggestions();
-
-      renderStairedAiSection();
-
-    }
-
-
-
-    function sendStairedAiPrompt(e) {
-
-      e.preventDefault();
-
-      const inp = document.getElementById("stairedai-input");
-
-      const q = inp.value.trim();
-
-      if (!q) return;
-
-      inp.value = "";
-
-      aiSessionMessages.push({ sender: "user", text: q });
-
-
-
-      const lowerQ = q.toLowerCase();
-
-      let matchedAnswer = null;
-
-      for (const r of (appDB.aiRules || [])) {
-
-        const triggerList = (r.triggers || "").split(",").map(t => t.trim().toLowerCase()).filter(Boolean);
-
-        if ((r.suggestion && lowerQ.includes(r.suggestion.toLowerCase())) || triggerList.some(tr => lowerQ.includes(tr) || tr.includes(lowerQ))) {
-
-          matchedAnswer = r.answer;
-
-          break;
-
-        }
-
-      }
-
-
-
-      aiSessionMessages.push({
-
-        sender: "ai",
-
-        text: matchedAnswer || "Bu soru henüz bilgi tabanıma eklenmemiş. Aşağıdaki öneri kartlarından birini seçebilir veya 'Sorumu Sor' bölümünden öğretmenlerimize sorabilirsin!"
-
-      });
-
-      renderStairedAiSection();
-
-    }
-
-
-
-    function clearStairedAiHistory() {
-
-      aiSessionMessages = [
-
-        { sender: "ai", text: "Sohbet temizlendi! Bana yeni bir soru sorabilir veya aşağıdaki önerilerden birini seçebilirsin." }
-
-      ];
-
-      renderStairedAiSection();
-
-    }
-
-
-
-    function openAiTrainerModal() {
-
-      if (!canCurrentUserAdmin()) return;
-
-      renderAiRulesList();
-
-      document.getElementById("ai-trainer-modal").classList.remove("hidden");
-
-    }
-
-
-
-    function submitNewAiRule(e) {
-
-      e.preventDefault();
-
-      if (!canCurrentUserAdmin()) return;
-
-      const suggestion = document.getElementById("ai-rule-suggestion").value.trim();
-
-      const triggers = document.getElementById("ai-rule-triggers").value.trim();
-
-      const answer = document.getElementById("ai-rule-answer").value.trim();
-
-      if (!suggestion || !triggers || !answer) return;
-
-      if (!Array.isArray(appDB.aiRules)) appDB.aiRules = [];
-
-      appDB.aiRules.unshift({ id: "ai_" + Date.now(), suggestion, triggers, answer });
-
-      e.target.reset();
-
-      saveDataDB();
-
-      renderAiRulesList();
-
-    }
-
-
-
-    function renderAiRulesList() {
-
-      const box = document.getElementById("ai-rules-list");
-
-      if (!box) return;
-
-      box.innerHTML = (appDB.aiRules || []).map(r => `
-
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 space-y-1">
-
-          <div class="flex items-center justify-between">
-
-            <span class="font-black text-violet-300">✨ ${escapeHTML(r.suggestion)}</span>
-
-            <button type="button" onclick="confirmDeleteAction(() => { appDB.aiRules = appDB.aiRules.filter(x => x.id !== '${r.id}'); saveDataDB(); renderAiRulesList(); })" class="text-red-400 hover:text-red-300 cursor-pointer"><i class="fas fa-trash"></i></button>
-
-          </div>
-
-          <div class="text-[11px] text-cyan-300">Tetikleyiciler: ${escapeHTML(r.triggers)}</div>
-
-          <p class="text-gray-300 wrap-any">${escapeHTML(r.answer)}</p>
-
-        </div>
-
-      `).join("") || `<div class="text-gray-500">Henüz kural eklenmedi.</div>`;
 
     }
 
