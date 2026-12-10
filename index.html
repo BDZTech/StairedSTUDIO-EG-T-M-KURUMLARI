@@ -1757,7 +1757,7 @@
     }
 
     async function saveDataDB() {
-      appDB.dbVersion = 3;
+      appDB.dbVersion = 4;
       appDB.lastUpdated = Date.now();
       try {
         localStorage.setItem(DB_KEY, JSON.stringify(appDB));
