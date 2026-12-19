@@ -3,6 +3,16 @@
 <head>
 <script>
   (function(){
+    try {
+      if (localStorage.getItem("staired_tab_session_user") || sessionStorage.getItem("staired_tab_session_user") ||
+          localStorage.getItem("staired_tab_guest_mode") === "true" || sessionStorage.getItem("staired_tab_guest_mode") === "true") {
+        document.documentElement.classList.add("has-session");
+      }
+    } catch (e) {}
+  })();
+</script>
+<script>
+  (function(){
     var redirect = sessionStorage.redirect;
     delete sessionStorage.redirect;
     if (redirect && redirect != location.href) {
@@ -13,13 +23,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>StairedSTUDIO - Eğitim Platformu</title>
-<!-- PWA Manifest ve Uygulama Ayarları -->
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#030816">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="StairedSTUDIO">
-  <link rel="apple-touch-icon" href="icon-192.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
@@ -31,6 +34,18 @@
     .wrap-any {
       overflow-wrap: anywhere;
       word-break: break-word;
+    }
+    html.has-session #login-screen { display: none !important; }
+    #print-form-area { display: none; }
+    @media print {
+      html, body { background: #fff !important; }
+      body > *:not(#print-form-area) { display: none !important; }
+      #print-form-area { display: block !important; color: #000; background: #fff; font-family: Arial, Helvetica, sans-serif; padding: 10mm; }
+      #print-form-area table { width: 100%; border-collapse: collapse; margin-top: 8mm; }
+      #print-form-area th, #print-form-area td { border: 1px solid #000; padding: 3mm 4mm; font-size: 13px; text-align: left; }
+      #print-form-area th { width: 35%; background: #eee; }
+      #print-form-area h1 { font-size: 20px; margin: 0; }
+      #print-form-area .print-stamp { position: fixed; right: 10mm; bottom: 8mm; font-size: 12px; }
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -424,7 +439,7 @@
         <div class="bg-[#081024] border border-slate-800 rounded-2xl p-6 space-y-2">
           <h2 class="text-2xl sm:text-3xl font-black text-white">Hoş Geldiniz, <span id="dash-welcome-name" class="text-blue-400">Öğrenci</span>!</h2>
           <p class="text-xs sm:text-sm text-gray-300">
-            7. Sınıf ders ünitelerine erişebilir, çözemediğiniz soruları sorabilir, forumdaki anketlere katılabilir veya sohbet odasında mesajlaşabilirsiniz.
+            5, 6, 7 ve 8. Sınıf matematik ünitelerine erişebilir, çözemediğiniz soruları sorabilir, forumdaki anketlere katılabilir veya sohbet odasında mesajlaşabilirsiniz.
           </p>
         </div>
 
@@ -1414,12 +1429,10 @@
     const LAST_SECTION_KEY = "staired_last_active_section";
 
     const DEFAULT_COURSES = [
-      { id: "tur", category: "school", unitless: false, name: "Türkçe", icon: "fa-feather-alt", color: "text-red-400", units: [] },
-      { id: "mat", category: "school", unitless: false, name: "Matematik", icon: "fa-square-root-alt", color: "text-blue-400", units: [] },
-      { id: "fen", category: "school", unitless: false, name: "Fen Bilimleri", icon: "fa-atom", color: "text-emerald-400", units: [] },
-      { id: "sos", category: "school", unitless: false, name: "Sosyal Bilgiler", icon: "fa-globe-europe", color: "text-amber-400", units: [] },
-      { id: "din", category: "school", unitless: false, name: "Din Kültürü", icon: "fa-mosque", color: "text-teal-400", units: [] },
-      { id: "ing", category: "school", unitless: false, name: "İngilizce", icon: "fa-language", color: "text-purple-400", units: [] },
+      { id: "mat5", category: "school", unitless: false, name: "5. Sınıf Matematik", icon: "fa-square-root-alt", color: "text-emerald-400", units: [] },
+      { id: "mat6", category: "school", unitless: false, name: "6. Sınıf Matematik", icon: "fa-square-root-alt", color: "text-amber-400", units: [] },
+      { id: "mat", category: "school", unitless: false, name: "7. Sınıf Matematik", icon: "fa-square-root-alt", color: "text-blue-400", units: [] },
+      { id: "mat8", category: "school", unitless: false, name: "8. Sınıf Matematik", icon: "fa-square-root-alt", color: "text-purple-400", units: [] },
       { id: "psi", category: "general", unitless: true, name: "Psikolojik Destek", icon: "fa-heart", color: "text-pink-400", description: "", items: [], units: [] },
       { id: "afe", category: "general", unitless: true, name: "Afet Eğitim Bilinci", icon: "fa-shield-virus", color: "text-orange-400", description: "", items: [], units: [] },
       { id: "gen", category: "general", unitless: true, name: "Genel Dersler", icon: "fa-graduation-cap", color: "text-indigo-400", description: "", items: [], units: [] }
@@ -1714,7 +1727,7 @@
             const cMap = new Map((appDB.courses || []).map(c => [c.id, c]));
             appDB.courses = DEFAULT_COURSES.map(dc => {
               const found = cMap.get(dc.id);
-              return found ? { ...dc, ...found, category: dc.category, unitless: dc.unitless } : JSON.parse(JSON.stringify(dc));
+              return found ? { ...dc, ...found, category: dc.category, unitless: dc.unitless, name: dc.name, icon: dc.icon, color: dc.color } : JSON.parse(JSON.stringify(dc));
             });
           }
         }
@@ -1756,7 +1769,7 @@
                 const cMap = new Map(cloud.courses.map(c => [c.id, c]));
                 appDB.courses = DEFAULT_COURSES.map(dc => {
                   const found = cMap.get(dc.id);
-                  return found ? { ...dc, ...found, category: dc.category, unitless: dc.unitless } : dc;
+                  return found ? { ...dc, ...found, category: dc.category, unitless: dc.unitless, name: dc.name, icon: dc.icon, color: dc.color } : dc;
                 });
               }
               appDB.eventsList = cloud.eventsList || appDB.eventsList;
@@ -1800,6 +1813,7 @@
     async function saveDataDB() {
       appDB.dbVersion = 4;
       appDB.lastUpdated = Date.now();
+      const status = { local: true, cloud: true, tooBig: false };
       try {
         localStorage.setItem(DB_KEY, JSON.stringify(appDB));
       } catch (storageErr) {
@@ -1812,22 +1826,29 @@
           }
           localStorage.setItem(DB_KEY, JSON.stringify(appDB));
         } catch (retryErr) {
+          status.local = false;
           window.__ramFallbackDB = appDB;
         }
       }
       refreshActiveUI(false);
-      if (!JSONBIN_CONFIG.binId) return;
+      if (!JSONBIN_CONFIG.binId) return status;
       pendingCloudSave = true;
       try {
-        await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_CONFIG.binId}`, {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_CONFIG.binId}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json", "X-Master-Key": JSONBIN_CONFIG.masterKey },
           body: JSON.stringify(appDB)
         });
+        if (!res.ok) {
+          status.cloud = false;
+          if (res.status === 413) status.tooBig = true;
+        }
       } catch (e) {
+        status.cloud = false;
       } finally {
         pendingCloudSave = false;
       }
+      return status;
     }
 
     function downloadDBBackup() {
@@ -2064,6 +2085,8 @@
       sessionStorage.removeItem(GUEST_SESSION_KEY);
       sessionStorage.removeItem(LAST_SECTION_KEY);
       profileLoadedForUserId = null;
+      resetCourseNav();
+      document.documentElement.classList.remove("has-session");
       document.getElementById("main-screen").classList.add("hidden");
       document.getElementById("login-screen").classList.remove("hidden");
       if (openLoginAfter) openAuthModal("login");
@@ -2072,8 +2095,8 @@
     function enterMainApp(restoreSec) {
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("main-screen").classList.remove("hidden");
-      const targetSec = restoreSec || sessionStorage.getItem(LAST_SECTION_KEY) || "dashboard";
-      showSection(targetSec);
+      if (!restoreSec) resetCourseNav();
+      showSection(restoreSec || "dashboard");
     }
 
     function toggleCatalogDrawer() {
@@ -2343,7 +2366,7 @@
       const schoolGrid = document.getElementById("school-courses-grid");
       const genGrid = document.getElementById("general-courses-grid");
 
-      const schoolOrder = ["tur", "mat", "fen", "sos", "din", "ing"];
+      const schoolOrder = ["mat5", "mat6", "mat", "mat8"];
       const schoolCourses = schoolOrder.map(id => appDB.courses.find(c => c.id === id)).filter(Boolean);
       const generalCourses = appDB.courses.filter(c => c.category === "general");
 
@@ -2744,6 +2767,19 @@
       if (!course) return;
       const target = course.unitless ? course : course.units.find(u => u.id === unitId);
       if (target) { target.items = target.items.filter(i => i.id !== itemId); saveDataDB(); }
+    }
+
+    function openModuleFile(url) {
+      if (!url || url.indexOf("data:") !== 0) return true;
+      try {
+        const comma = url.indexOf(",");
+        const mime = url.substring(5, comma).split(";")[0] || "application/octet-stream";
+        const bin = atob(url.substring(comma + 1));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        window.open(URL.createObjectURL(new Blob([bytes], { type: mime })), "_blank");
+        return false;
+      } catch (e) { return true; }
     }
 
     function openOSDownloadModal(title, url) {
@@ -4772,6 +4808,9 @@
                 </div>
               </div>
               <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" onclick="printUserForm('${u.id}')" title="Kişi Bilgi Formunu Yazdır" class="bg-slate-600 hover:bg-slate-500 text-white font-bold px-2.5 py-1.5 rounded-lg cursor-pointer flex items-center gap-1">
+                  <i class="fas fa-print"></i> Yazdır
+                </button>
                 <button type="button" onclick="downloadSingleUserData('${u.id}')" title="Kişinin Verilerini İndir" class="bg-cyan-700 hover:bg-cyan-600 text-white font-bold px-2.5 py-1.5 rounded-lg cursor-pointer flex items-center gap-1">
                   <i class="fas fa-download"></i> Veri İndir
                 </button>
@@ -5325,10 +5364,12 @@
       loadLocalDB();
 
       const hasSession = !!(getCurrentUser() || isGuestMode());
-      const savedSec = sessionStorage.getItem(LAST_SECTION_KEY) || "dashboard";
+      const savedSec = getBootSection();
       if (hasSession) {
         enterMainApp(savedSec);
+        restoreBootCourseNav(savedSec);
       }
+      document.documentElement.classList.remove("has-session");
 
       await fetchCloudDB();
       if (getCurrentUser() || isGuestMode()) {
@@ -5470,7 +5511,7 @@
       const favIds = getUserFavorites(me);
       const schoolGrid = document.getElementById("school-courses-grid");
       const genGrid = document.getElementById("general-courses-grid");
-      const schoolOrder = ["tur", "mat", "fen", "sos", "din", "ing"];
+      const schoolOrder = ["mat5", "mat6", "mat", "mat8"];
       const schoolCourses = schoolOrder.map(id => appDB.courses.find(c => c.id === id)).filter(Boolean);
       const generalCourses = appDB.courses.filter(c => c.category === "general");
 
@@ -5756,7 +5797,7 @@
                       ` : m.isLink ? `
                         <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="bg-cyan-600 hover:bg-cyan-500 text-white font-bold px-3 py-1.5 rounded-lg">Aç</a>
                       ` : `
-                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-2.5 py-1.5 rounded-lg">Aç</a>
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" onclick="return openModuleFile(this.href)" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-2.5 py-1.5 rounded-lg">Aç</a>
                         <button type="button" onclick="openOSDownloadModal('${escapeHTML(item.title)}', '${item.url}')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 py-1.5 rounded-lg cursor-pointer">İndir</button>
                       `}
                       ${isAdmin ? `<button type="button" onclick="target.items = target.items.filter(x => x.id !== '${item.id}'); saveDataDB();" class="text-red-400 hover:text-red-300 px-1.5 cursor-pointer"><i class="fas fa-trash"></i></button>` : ""}
@@ -5793,22 +5834,32 @@
       const urlInp = (document.getElementById("top-inp-url-" + modType)?.value || "").trim();
       const fileInp = document.getElementById("top-inp-file-" + modType);
       const course = appDB.courses.find(c => c.id === selectedCourseId);
-      if (!course || !title) return;
+      if (!course) return;
+      if (!title) { alert("Lütfen önce bir başlık girin!"); return; }
       const unit = course.unitless ? course : (course.units || []).find(u => u.id === selectedCourseUnitId);
       const topic = (!course.unitless && selectedCourseTopicId) ? (unit?.topics || []).find(t => t.id === selectedCourseTopicId) : null;
       const target = topic || unit;
       if (!target) return;
 
-      const finish = (finalUrl) => {
-        if (!finalUrl) return;
+      const finish = async (finalUrl) => {
+        if (!finalUrl) { alert(isLink ? "Lütfen geçerli bir link girin!" : "Lütfen bir dosya seçin veya link girin!"); return; }
         if (!Array.isArray(target.items)) target.items = [];
-        target.items.push({ id: "titm_" + Date.now(), type: modType, title, url: finalUrl });
-        saveDataDB();
+        const newItem = { id: "titm_" + Date.now(), type: modType, title, url: finalUrl };
+        target.items.push(newItem);
+        const st = await saveDataDB();
+        if (st && (!st.local || !st.cloud)) {
+          target.items = target.items.filter(x => x.id !== newItem.id);
+          await saveDataDB();
+          alert(st.tooBig || !st.local
+            ? "Dosya çok büyük olduğu için kaydedilemedi. Lütfen daha küçük bir dosya yükleyin veya link (URL) girin."
+            : "Dosya buluta kaydedilemedi. İnternet bağlantınızı kontrol edin veya daha küçük dosya / link kullanın.");
+        }
       };
 
       if (!isLink && fileInp && fileInp.files && fileInp.files[0]) {
         const reader = new FileReader();
         reader.onload = () => finish(reader.result);
+        reader.onerror = () => alert("Dosya okunamadı, lütfen tekrar deneyin.");
         reader.readAsDataURL(fileInp.files[0]);
       } else {
         finish(urlInp);
@@ -6040,17 +6091,191 @@
       renderAchievementsSection();
     };
 
-  </script>
-<!-- Service Worker Kaydı -->
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-          .then(reg => console.log('Service Worker kaydedildi:', reg.scope))
-          .catch(err => console.log('Service Worker hatası:', err));
+
+    // ===== SEKME / URL, KALDIĞIN YER VE YAZDIRMA =====
+    const NAV_KEY = "staired_nav_state";
+    const __BOOT_HASH = location.hash || "";
+    let __BOOT_NAV = null;
+    try { __BOOT_NAV = JSON.parse(sessionStorage.getItem(NAV_KEY) || "null"); } catch (e) {}
+    let __popping = false;
+
+    const ROUTE_MAP = {
+      dashboard: "/anasayfa", courses: "/dersler", events: "/etkinlikler", games: "/oyunlar",
+      solve: "/sorucoz", ask: "/sorumusor", pano: "/pano", questions: "/sorular",
+      teacherlessons: "/ogretmendersleri", calculator: "/hesapmakinesi", toplist: "/toplist",
+      chat: "/sohbet", forum: "/forumlar", links: "/linkler", notes: "/notlar", tasks: "/gorevler",
+      achievements: "/basarilar", settings: "/profilim", about: "/hakkimizda",
+      faq: "/siksorulansorular", admin: "/adminpaneli"
+    };
+    const ROUTE_TITLES = {
+      dashboard: "Ana Sayfa", courses: "Dersler", events: "Etkinlikler", games: "Oyunlar",
+      solve: "Soru Çöz", ask: "Soru Sor", pano: "Pano", questions: "Sorular",
+      teacherlessons: "Öğretmen Dersleri", calculator: "Hesap Makinesi", toplist: "Sıralama",
+      chat: "Sohbet", forum: "Forum", links: "Linkler", notes: "Notlar", tasks: "Görevler",
+      achievements: "Başarılar", settings: "Profilim", about: "Hakkımızda",
+      faq: "Sık Sorulan Sorular", admin: "Admin Paneli"
+    };
+
+    function sectionFromHash(h) {
+      const seg = "/" + String(h || "").replace(/^#\/?/, "").split("/")[0];
+      for (const k in ROUTE_MAP) { if (ROUTE_MAP[k] === seg) return k; }
+      return null;
+    }
+
+    function getBootSection() {
+      return sectionFromHash(__BOOT_HASH) || sessionStorage.getItem(LAST_SECTION_KEY) || "dashboard";
+    }
+
+    function resetCourseNavUI() {
+      selectedCourseId = null;
+      selectedUnitId = null;
+      selectedCourseUnitId = null;
+      selectedCourseTopicId = null;
+      const a = document.getElementById("courses-main-list");
+      const b = document.getElementById("course-units-panel");
+      const c = document.getElementById("unit-detail-screen");
+      if (a) a.classList.remove("hidden");
+      if (b) b.classList.add("hidden");
+      if (c) c.classList.add("hidden");
+    }
+
+    function resetCourseNav() {
+      resetCourseNavUI();
+      try { sessionStorage.removeItem(NAV_KEY); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+      document.title = "StairedSTUDIO - Eğitim Platformu";
+    }
+
+    function applyCourseNav(courseId, unitId, topicId) {
+      resetCourseNavUI();
+      const course = appDB.courses.find(c => c.id === courseId);
+      if (!course) { renderCoursesSection(); return; }
+      openCourseDetail(courseId);
+      if (course.unitless) return;
+      const unit = (course.units || []).find(u => u.id === unitId);
+      if (!unit) return;
+      openCourseTopics(unitId);
+      const topic = (unit.topics || []).find(t => t.id === topicId);
+      if (topic) openCourseTopicModules(topicId);
+    }
+
+    function restoreBootCourseNav(sec) {
+      if (sec !== "courses") return;
+      if (__BOOT_NAV && __BOOT_NAV.course) {
+        applyCourseNav(__BOOT_NAV.course, __BOOT_NAV.unit, __BOOT_NAV.topic);
+        return;
+      }
+      const slug = String(__BOOT_HASH).replace(/^#\/?/, "").split("/")[1];
+      if (slug) {
+        const c = appDB.courses.find(x => slugifyTR(x.name) === slug);
+        if (c) applyCourseNav(c.id, null, null);
+      }
+    }
+
+    updateBrowserDomainPath = function() {
+      let path = ROUTE_MAP[currentSectionName] || "/" + currentSectionName;
+      if (currentSectionName === "courses" && selectedCourseId) {
+        const c = appDB.courses.find(x => x.id === selectedCourseId);
+        if (c) path += "/" + slugifyTR(c.name);
+        if (selectedCourseUnitId) path += "/unite";
+        if (selectedCourseTopicId) path += "/konu";
+      }
+      document.title = (ROUTE_TITLES[currentSectionName] ? ROUTE_TITLES[currentSectionName] + " - " : "") + "StairedSTUDIO";
+      if (__popping) return;
+      const url = "#" + path;
+      const state = { section: currentSectionName, course: selectedCourseId, unit: selectedCourseUnitId, topic: selectedCourseTopicId };
+      try {
+        if (location.hash !== url) history.pushState(state, "", url);
+        else history.replaceState(state, "", url);
+      } catch (e) {}
+    };
+
+    function saveNavState() {
+      try {
+        sessionStorage.setItem(NAV_KEY, JSON.stringify({
+          course: selectedCourseId || null,
+          unit: selectedCourseId ? (selectedCourseUnitId || null) : null,
+          topic: selectedCourseId ? (selectedCourseTopicId || null) : null
+        }));
+      } catch (e) {}
+      updateBrowserDomainPath();
+    }
+
+    ["renderCoursesSection", "renderCourseUnitsList", "renderCourseTopicsList", "renderUnitDetailScreen",
+     "openCourseDetail", "closeCourseDetail", "openCourseTopics", "openCourseTopicModules", "closeUnitDetail"
+    ].forEach(name => {
+      const orig = window[name];
+      if (typeof orig !== "function") return;
+      window[name] = function() {
+        const r = orig.apply(this, arguments);
+        try { saveNavState(); } catch (e) {}
+        return r;
+      };
+    });
+
+    const __origShowSection = showSection;
+    showSection = function(secName) {
+      __origShowSection(secName);
+      try { saveNavState(); } catch (e) {}
+    };
+
+    window.addEventListener("popstate", (e) => {
+      if (!(getCurrentUser() || isGuestMode())) return;
+      const st = e.state || {};
+      const sec = st.section || sectionFromHash(location.hash) || "dashboard";
+      __popping = true;
+      try {
+        showSection(sec);
+        if (sec === "courses") applyCourseNav(st.course, st.unit, st.topic);
+      } finally { __popping = false; }
+    });
+
+    // ADMİN: KİŞİ BİLGİ FORMU YAZDIR
+    function printUserForm(uid) {
+      if (!canCurrentUserAdmin()) return;
+      const u = appDB.users.find(x => x.id === uid);
+      if (!u) return;
+      const roles = [];
+      if (u.isAdmin) roles.push("Admin");
+      if (u.isTeacher) roles.push("Öğretmen");
+      if (u.isStudent) roles.push("Öğrenci");
+      if (u.isAssistant) roles.push("Asistan");
+      const tags = (Array.isArray(u.customTags) ? u.customTags : []).map(t => t && t.text).filter(Boolean);
+      const secs = u.activeSeconds || 0;
+      const activeTxt = Math.floor(secs / 3600) + " sa " + Math.floor((secs % 3600) / 60) + " dk";
+      const idMatch = /^u_(\d{10,})$/.exec(u.id || "");
+      const regTxt = idMatch ? new Date(parseInt(idMatch[1], 10)).toLocaleDateString("tr-TR") : "-";
+      const row = (k, v) => `<tr><th>${k}</th><td>${escapeHTML(v === undefined || v === null || v === "" ? "-" : String(v))}</td></tr>`;
+      const old = document.getElementById("print-form-area");
+      if (old) old.remove();
+      const area = document.createElement("div");
+      area.id = "print-form-area";
+      area.innerHTML = `
+        <h1>StairedSTUDIO - Kullanıcı Bilgi Formu</h1>
+        <table>
+          ${row("Ad Soyad", u.name)}
+          ${row("Kullanıcı Adı", u.username)}
+          ${row("E-posta", u.email)}
+          ${row("Telefon", u.phone)}
+          ${row("Okul", u.school)}
+          ${row("Okul No", u.schoolNo)}
+          ${row("Sınıf / Şube", u.className)}
+          ${row("Roller", roles.join(", "))}
+          ${row("Özel Etiketler", tags.join(", "))}
+          ${row("Puan", u.points || 0)}
+          ${row("Toplam Aktif Süre", activeTxt)}
+          ${row("Kayıt Tarihi", regTxt)}
+        </table>
+        <div class="print-stamp">Yazdırılma: ${escapeHTML(formatNowTR())}</div>
+      `;
+      document.body.appendChild(area);
+      window.addEventListener("afterprint", function cleanup() {
+        window.removeEventListener("afterprint", cleanup);
+        const a = document.getElementById("print-form-area");
+        if (a) a.remove();
       });
+      window.print();
     }
   </script>
-</body>
 </body>
 </html>
